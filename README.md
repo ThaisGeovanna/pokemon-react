@@ -1,16 +1,14 @@
-# React + Vite
+# Buscador de Pokémon
+App em React que consome a PokeAPI, com estados de loading, erro, sucesso e não encontrado, estilizado com Tailwind CSS.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Como rodar
+npm install
+npm run dev
 
-Currently, two official plugins are available:
+## Reflexão
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Por que o useEffect é o local ideal para chamadas de API?
+Chamar uma API é um efeito colateral, porque é uma comunicação com algo de fora do React. Se eu fizesse o fetch direto no componente, ele rodaria a cada renderização, e como o fetch muda o estado, isso causaria um loop infinito de requisições. Com o useEffect e o array [], a chamada acontece só uma vez, quando o componente aparece na tela.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Como o try/catch e o response.ok ajudam com erros de rede e erros HTTP?
+O fetch só dá erro quando a rede falha, como quando estou sem internet, e esse caso cai no catch. Erros como 404 e 500 o fetch não trata como erro, então preciso checar o response.ok e, se for falso, tratar ou lançar um erro com throw new Error(). Assim o app lida com os dois tipos de erro sem quebrar.
